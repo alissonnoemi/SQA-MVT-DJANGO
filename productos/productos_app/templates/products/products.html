@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid text-center">
+	<h1>Lista de Productos</h1>
+	<a class="btn btn-primary m-3" href="{% url 'product_create' %}">
+		Crear Producto
+	</a>
+	<div class="d-flex flex-wrap justify-content-center gap-5">
+		{% for product in products %}
+			<div class="card" style="width: 18rem;">
+				<img src="{{ product.image }}" class="card-img-top" alt="{{ product.title }}">
+				<div class="card-body">
+					<h5 class="card-title">{{ product.title }}</h5>
+					<p class="card-text">{{ product.description }}</p>
+					<p class="h4">$ {{ product.price }}</p>
+					<a 
+					class="btn btn-primary" 
+					href="{% url 'product_details' product.id %}">VER DETALLES</a>
+					<a
+					class="btn btn-secondary"
+					href="{% url 'product_update' product.id %}">EDITAR</a>
+					<a
+					class="btn btn-danger"
+					href="{% url 'product_delete' product.id %}">ELIMINAR</a>
+				</div>
+			</div>
+		{% endfor %}
+	</div>
+</div>
+{% endblock %}
